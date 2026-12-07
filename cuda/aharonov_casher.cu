@@ -7,8 +7,8 @@
 // =====================================================================================
 //  Aharonov-Casher (AC) effect as a GENERAL micromagnetic effective-field contribution.
 //
-//  Derivation : ac_gauge_v5_general_effective_field_DERIVATION.md
-//  Numerics   : ac_gauge_v5_general_effective_field_NUMERICS.md
+//  Derivation : ac_v6_AC_effect_DERIVATION.md
+//  Numerics   : ac_v6_AC_effect_NUMERICS.md
 //  Reference  : V. Basso, P. Ansalone, A. Di Pietro, Physica B 671 (2023) 415422.
 //
 //  PHYSICS ------------------------------------------------------------------------
@@ -35,15 +35,22 @@
 //
 //      B_AC = (2 A_ex / Ms) * ( D^2 - laplacian ) m
 //
-//  Linearising about any local axis q recovers the magnon picture automatically, with
-//  k_AC = xi*(gamma/c^2)*(q x E) and the exchange parabola shifted to k = k_AC.
+//  Linearising about any local axis q recovers the magnon picture automatically: the
+//  exchange branch becomes omega(k) = omega_0(k + k_AC) with
+//  k_AC = xi*(gamma/c^2)*(q x E), i.e. its minimum sits at k = -k_AC. That is the same
+//  sign as Basso Eq. (1), q_y -> q_y + (gamma/c^2)E_x. (v5 said +k_AC; the label was
+//  backwards, the operator was not - DERIVATION section 6.4.)
 //
 //  SCOPE: this is the complete *local* content of the AC effect. It shifts the exchange
 //  sector of the dispersion exactly; the dipolar (magnetostatic) sector is NOT shifted,
 //  because the magnetostatic magnon Hamiltonian is not U(1)_q invariant and admits no
-//  local gauge representation (see DERIVATION section 7). For dipolar-dominated
-//  Damon-Eshbach waves the observable is therefore a nonreciprocal TILT, not a rigid
-//  shift of the minimum - this is physics, not a missing term.
+//  local gauge representation (DERIVATION section 7): the coefficient of this term is
+//  proportional to A_ex, while the magnetostatic cusp slope mu0*gamma*Ms^2*d/(4H0) is
+//  not, so no value of xi can move the cusp. For dipolar-dominated Damon-Eshbach waves
+//  the observable is therefore a nonreciprocal TILT (Basso Eq. (7), Fig. 3), not a
+//  rigid shift of the minimum - this is physics, not a missing term. To get the rigid
+//  shift of the FULL dispersion assumed in Basso Eq. (1)/Fig. 2, the magnetostatic
+//  sector has to be gauged as well: see ac_twist.cu and engine ACGaugeDipolar.
 //
 //  DISCRETISATION ------------------------------------------------------------------
 //  Lattice-gauge (Peierls) form: the neighbour is parallel-transported back to the

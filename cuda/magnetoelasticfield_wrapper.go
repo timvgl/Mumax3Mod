@@ -17,26 +17,38 @@ var addmagnetoelasticfield_code cu.Function
 
 // Stores the arguments for addmagnetoelasticfield kernel invocation
 type addmagnetoelasticfield_args_t struct {
-	arg_Bx     unsafe.Pointer
-	arg_By     unsafe.Pointer
-	arg_Bz     unsafe.Pointer
-	arg_mx     unsafe.Pointer
-	arg_my     unsafe.Pointer
-	arg_mz     unsafe.Pointer
-	arg_exx    unsafe.Pointer
-	arg_eyy    unsafe.Pointer
-	arg_ezz    unsafe.Pointer
-	arg_exy    unsafe.Pointer
-	arg_eyz    unsafe.Pointer
-	arg_exz    unsafe.Pointer
-	arg_B1_    unsafe.Pointer
-	arg_B1_mul float32
-	arg_B2_    unsafe.Pointer
-	arg_B2_mul float32
-	arg_Ms_    unsafe.Pointer
-	arg_Ms_mul float32
-	arg_N      int
-	argptr     [19]unsafe.Pointer
+	arg_Bx      unsafe.Pointer
+	arg_By      unsafe.Pointer
+	arg_Bz      unsafe.Pointer
+	arg_mx      unsafe.Pointer
+	arg_my      unsafe.Pointer
+	arg_mz      unsafe.Pointer
+	arg_exx     unsafe.Pointer
+	arg_eyy     unsafe.Pointer
+	arg_ezz     unsafe.Pointer
+	arg_exy     unsafe.Pointer
+	arg_eyz     unsafe.Pointer
+	arg_exz     unsafe.Pointer
+	arg_B1_     unsafe.Pointer
+	arg_B1_mul  float32
+	arg_B2_     unsafe.Pointer
+	arg_B2_mul  float32
+	arg_Ms_     unsafe.Pointer
+	arg_Ms_mul  float32
+	arg_c1x_    unsafe.Pointer
+	arg_c1x_mul float32
+	arg_c1y_    unsafe.Pointer
+	arg_c1y_mul float32
+	arg_c1z_    unsafe.Pointer
+	arg_c1z_mul float32
+	arg_c2x_    unsafe.Pointer
+	arg_c2x_mul float32
+	arg_c2y_    unsafe.Pointer
+	arg_c2y_mul float32
+	arg_c2z_    unsafe.Pointer
+	arg_c2z_mul float32
+	arg_N       int
+	argptr      [31]unsafe.Pointer
 	sync.Mutex
 }
 
@@ -63,11 +75,23 @@ func init() {
 	addmagnetoelasticfield_args.argptr[15] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_B2_mul)
 	addmagnetoelasticfield_args.argptr[16] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_Ms_)
 	addmagnetoelasticfield_args.argptr[17] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_Ms_mul)
-	addmagnetoelasticfield_args.argptr[18] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_N)
+	addmagnetoelasticfield_args.argptr[18] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1x_)
+	addmagnetoelasticfield_args.argptr[19] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1x_mul)
+	addmagnetoelasticfield_args.argptr[20] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1y_)
+	addmagnetoelasticfield_args.argptr[21] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1y_mul)
+	addmagnetoelasticfield_args.argptr[22] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1z_)
+	addmagnetoelasticfield_args.argptr[23] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c1z_mul)
+	addmagnetoelasticfield_args.argptr[24] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2x_)
+	addmagnetoelasticfield_args.argptr[25] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2x_mul)
+	addmagnetoelasticfield_args.argptr[26] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2y_)
+	addmagnetoelasticfield_args.argptr[27] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2y_mul)
+	addmagnetoelasticfield_args.argptr[28] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2z_)
+	addmagnetoelasticfield_args.argptr[29] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_c2z_mul)
+	addmagnetoelasticfield_args.argptr[30] = unsafe.Pointer(&addmagnetoelasticfield_args.arg_N)
 }
 
 // Wrapper for addmagnetoelasticfield CUDA kernel, asynchronous.
-func k_addmagnetoelasticfield_async(Bx unsafe.Pointer, By unsafe.Pointer, Bz unsafe.Pointer, mx unsafe.Pointer, my unsafe.Pointer, mz unsafe.Pointer, exx unsafe.Pointer, eyy unsafe.Pointer, ezz unsafe.Pointer, exy unsafe.Pointer, eyz unsafe.Pointer, exz unsafe.Pointer, B1_ unsafe.Pointer, B1_mul float32, B2_ unsafe.Pointer, B2_mul float32, Ms_ unsafe.Pointer, Ms_mul float32, N int, cfg *config) {
+func k_addmagnetoelasticfield_async(Bx unsafe.Pointer, By unsafe.Pointer, Bz unsafe.Pointer, mx unsafe.Pointer, my unsafe.Pointer, mz unsafe.Pointer, exx unsafe.Pointer, eyy unsafe.Pointer, ezz unsafe.Pointer, exy unsafe.Pointer, eyz unsafe.Pointer, exz unsafe.Pointer, B1_ unsafe.Pointer, B1_mul float32, B2_ unsafe.Pointer, B2_mul float32, Ms_ unsafe.Pointer, Ms_mul float32, c1x_ unsafe.Pointer, c1x_mul float32, c1y_ unsafe.Pointer, c1y_mul float32, c1z_ unsafe.Pointer, c1z_mul float32, c2x_ unsafe.Pointer, c2x_mul float32, c2y_ unsafe.Pointer, c2y_mul float32, c2z_ unsafe.Pointer, c2z_mul float32, N int, cfg *config) {
 	if Synchronous { // debug
 		Sync()
 		timer.Start("addmagnetoelasticfield")
@@ -98,6 +122,18 @@ func k_addmagnetoelasticfield_async(Bx unsafe.Pointer, By unsafe.Pointer, Bz uns
 	addmagnetoelasticfield_args.arg_B2_mul = B2_mul
 	addmagnetoelasticfield_args.arg_Ms_ = Ms_
 	addmagnetoelasticfield_args.arg_Ms_mul = Ms_mul
+	addmagnetoelasticfield_args.arg_c1x_ = c1x_
+	addmagnetoelasticfield_args.arg_c1x_mul = c1x_mul
+	addmagnetoelasticfield_args.arg_c1y_ = c1y_
+	addmagnetoelasticfield_args.arg_c1y_mul = c1y_mul
+	addmagnetoelasticfield_args.arg_c1z_ = c1z_
+	addmagnetoelasticfield_args.arg_c1z_mul = c1z_mul
+	addmagnetoelasticfield_args.arg_c2x_ = c2x_
+	addmagnetoelasticfield_args.arg_c2x_mul = c2x_mul
+	addmagnetoelasticfield_args.arg_c2y_ = c2y_
+	addmagnetoelasticfield_args.arg_c2y_mul = c2y_mul
+	addmagnetoelasticfield_args.arg_c2z_ = c2z_
+	addmagnetoelasticfield_args.arg_c2z_mul = c2z_mul
 	addmagnetoelasticfield_args.arg_N = N
 
 	args := addmagnetoelasticfield_args.argptr[:]
@@ -125,7 +161,7 @@ var addmagnetoelasticfield_map = map[int]string{0: "",
 // addmagnetoelasticfield PTX code for various compute capabilities.
 const (
 	addmagnetoelasticfield_ptx_50 = `
-.version 8.2
+.version 8.7
 .target sm_50
 .address_size 64
 
@@ -150,13 +186,25 @@ const (
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -172,12 +220,24 @@ const (
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -186,119 +246,191 @@ const (
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_52 = `
-.version 8.2
+.version 8.7
 .target sm_52
 .address_size 64
 
@@ -323,13 +455,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -345,12 +489,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -359,119 +515,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_53 = `
-.version 8.2
+.version 8.7
 .target sm_53
 .address_size 64
 
@@ -496,13 +724,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -518,12 +758,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -532,119 +784,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_60 = `
-.version 8.2
+.version 8.7
 .target sm_60
 .address_size 64
 
@@ -669,13 +993,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -691,12 +1027,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -705,119 +1053,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_61 = `
-.version 8.2
+.version 8.7
 .target sm_61
 .address_size 64
 
@@ -842,13 +1262,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -864,12 +1296,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -878,119 +1322,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_62 = `
-.version 8.2
+.version 8.7
 .target sm_62
 .address_size 64
 
@@ -1015,13 +1531,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -1037,12 +1565,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -1051,119 +1591,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_70 = `
-.version 8.2
+.version 8.7
 .target sm_70
 .address_size 64
 
@@ -1188,13 +1800,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -1210,12 +1834,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -1224,119 +1860,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_72 = `
-.version 8.2
+.version 8.7
 .target sm_72
 .address_size 64
 
@@ -1361,13 +2069,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -1383,12 +2103,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -1397,119 +2129,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_75 = `
-.version 8.2
+.version 8.7
 .target sm_75
 .address_size 64
 
@@ -1534,13 +2338,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -1556,12 +2372,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -1570,119 +2398,191 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }
 
 `
 	addmagnetoelasticfield_ptx_80 = `
-.version 8.2
+.version 8.7
 .target sm_80
 .address_size 64
 
@@ -1707,13 +2607,25 @@ $L__BB0_10:
 	.param .f32 addmagnetoelasticfield_param_15,
 	.param .u64 addmagnetoelasticfield_param_16,
 	.param .f32 addmagnetoelasticfield_param_17,
-	.param .u32 addmagnetoelasticfield_param_18
+	.param .u64 addmagnetoelasticfield_param_18,
+	.param .f32 addmagnetoelasticfield_param_19,
+	.param .u64 addmagnetoelasticfield_param_20,
+	.param .f32 addmagnetoelasticfield_param_21,
+	.param .u64 addmagnetoelasticfield_param_22,
+	.param .f32 addmagnetoelasticfield_param_23,
+	.param .u64 addmagnetoelasticfield_param_24,
+	.param .f32 addmagnetoelasticfield_param_25,
+	.param .u64 addmagnetoelasticfield_param_26,
+	.param .f32 addmagnetoelasticfield_param_27,
+	.param .u64 addmagnetoelasticfield_param_28,
+	.param .f32 addmagnetoelasticfield_param_29,
+	.param .u32 addmagnetoelasticfield_param_30
 )
 {
-	.reg .pred 	%p<6>;
-	.reg .f32 	%f<55>;
+	.reg .pred 	%p<12>;
+	.reg .f32 	%f<103>;
 	.reg .b32 	%r<9>;
-	.reg .b64 	%rd<52>;
+	.reg .b64 	%rd<77>;
 
 
 	ld.param.u64 	%rd2, [addmagnetoelasticfield_param_0];
@@ -1729,12 +2641,24 @@ $L__BB0_10:
 	ld.param.u64 	%rd12, [addmagnetoelasticfield_param_10];
 	ld.param.u64 	%rd13, [addmagnetoelasticfield_param_11];
 	ld.param.u64 	%rd14, [addmagnetoelasticfield_param_12];
-	ld.param.f32 	%f53, [addmagnetoelasticfield_param_13];
+	ld.param.f32 	%f95, [addmagnetoelasticfield_param_13];
 	ld.param.u64 	%rd15, [addmagnetoelasticfield_param_14];
-	ld.param.f32 	%f54, [addmagnetoelasticfield_param_15];
+	ld.param.f32 	%f96, [addmagnetoelasticfield_param_15];
 	ld.param.u64 	%rd16, [addmagnetoelasticfield_param_16];
-	ld.param.f32 	%f51, [addmagnetoelasticfield_param_17];
-	ld.param.u32 	%r2, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f93, [addmagnetoelasticfield_param_17];
+	ld.param.u64 	%rd17, [addmagnetoelasticfield_param_18];
+	ld.param.f32 	%f97, [addmagnetoelasticfield_param_19];
+	ld.param.u64 	%rd18, [addmagnetoelasticfield_param_20];
+	ld.param.f32 	%f98, [addmagnetoelasticfield_param_21];
+	ld.param.u64 	%rd19, [addmagnetoelasticfield_param_22];
+	ld.param.f32 	%f99, [addmagnetoelasticfield_param_23];
+	ld.param.u64 	%rd20, [addmagnetoelasticfield_param_24];
+	ld.param.f32 	%f100, [addmagnetoelasticfield_param_25];
+	ld.param.u64 	%rd21, [addmagnetoelasticfield_param_26];
+	ld.param.f32 	%f101, [addmagnetoelasticfield_param_27];
+	ld.param.u64 	%rd22, [addmagnetoelasticfield_param_28];
+	ld.param.f32 	%f102, [addmagnetoelasticfield_param_29];
+	ld.param.u32 	%r2, [addmagnetoelasticfield_param_30];
 	mov.u32 	%r3, %nctaid.x;
 	mov.u32 	%r4, %ctaid.y;
 	mov.u32 	%r5, %ctaid.x;
@@ -1743,112 +2667,184 @@ $L__BB0_10:
 	mov.u32 	%r8, %tid.x;
 	mad.lo.s32 	%r1, %r6, %r7, %r8;
 	setp.ge.s32 	%p1, %r1, %r2;
-	@%p1 bra 	$L__BB0_10;
+	@%p1 bra 	$L__BB0_22;
 
-	cvta.to.global.u64 	%rd17, %rd8;
+	cvta.to.global.u64 	%rd23, %rd8;
 	cvt.s64.s32 	%rd1, %r1;
-	mul.wide.s32 	%rd18, %r1, 4;
-	add.s64 	%rd19, %rd17, %rd18;
-	ld.global.nc.f32 	%f1, [%rd19];
-	cvta.to.global.u64 	%rd20, %rd9;
-	add.s64 	%rd21, %rd20, %rd18;
-	ld.global.nc.f32 	%f2, [%rd21];
-	cvta.to.global.u64 	%rd22, %rd10;
-	add.s64 	%rd23, %rd22, %rd18;
-	ld.global.nc.f32 	%f3, [%rd23];
-	cvta.to.global.u64 	%rd24, %rd11;
-	add.s64 	%rd25, %rd24, %rd18;
-	ld.global.nc.f32 	%f4, [%rd25];
-	cvta.to.global.u64 	%rd26, %rd13;
-	add.s64 	%rd27, %rd26, %rd18;
-	ld.global.nc.f32 	%f5, [%rd27];
-	cvta.to.global.u64 	%rd28, %rd12;
-	add.s64 	%rd29, %rd28, %rd18;
-	ld.global.nc.f32 	%f6, [%rd29];
+	mul.wide.s32 	%rd24, %r1, 4;
+	add.s64 	%rd25, %rd23, %rd24;
+	ld.global.nc.f32 	%f1, [%rd25];
+	cvta.to.global.u64 	%rd26, %rd9;
+	add.s64 	%rd27, %rd26, %rd24;
+	ld.global.nc.f32 	%f2, [%rd27];
+	cvta.to.global.u64 	%rd28, %rd10;
+	add.s64 	%rd29, %rd28, %rd24;
+	ld.global.nc.f32 	%f3, [%rd29];
+	cvta.to.global.u64 	%rd30, %rd11;
+	add.s64 	%rd31, %rd30, %rd24;
+	ld.global.nc.f32 	%f4, [%rd31];
+	cvta.to.global.u64 	%rd32, %rd13;
+	add.s64 	%rd33, %rd32, %rd24;
+	ld.global.nc.f32 	%f5, [%rd33];
+	cvta.to.global.u64 	%rd34, %rd12;
+	add.s64 	%rd35, %rd34, %rd24;
+	ld.global.nc.f32 	%f6, [%rd35];
 	setp.eq.s64 	%p2, %rd16, 0;
 	@%p2 bra 	$L__BB0_3;
 
-	cvta.to.global.u64 	%rd30, %rd16;
-	shl.b64 	%rd31, %rd1, 2;
-	add.s64 	%rd32, %rd30, %rd31;
-	ld.global.nc.f32 	%f18, [%rd32];
-	mul.f32 	%f51, %f18, %f51;
+	cvta.to.global.u64 	%rd36, %rd16;
+	shl.b64 	%rd37, %rd1, 2;
+	add.s64 	%rd38, %rd36, %rd37;
+	ld.global.nc.f32 	%f41, [%rd38];
+	mul.f32 	%f93, %f41, %f93;
 
 $L__BB0_3:
-	setp.eq.f32 	%p3, %f51, 0f00000000;
-	mov.f32 	%f52, 0f00000000;
+	setp.eq.f32 	%p3, %f93, 0f00000000;
+	mov.f32 	%f94, 0f00000000;
 	@%p3 bra 	$L__BB0_5;
 
-	rcp.rn.f32 	%f52, %f51;
+	rcp.rn.f32 	%f94, %f93;
 
 $L__BB0_5:
 	setp.eq.s64 	%p4, %rd14, 0;
 	@%p4 bra 	$L__BB0_7;
 
-	cvta.to.global.u64 	%rd33, %rd14;
-	shl.b64 	%rd34, %rd1, 2;
-	add.s64 	%rd35, %rd33, %rd34;
-	ld.global.nc.f32 	%f20, [%rd35];
-	mul.f32 	%f53, %f20, %f53;
+	cvta.to.global.u64 	%rd39, %rd14;
+	shl.b64 	%rd40, %rd1, 2;
+	add.s64 	%rd41, %rd39, %rd40;
+	ld.global.nc.f32 	%f43, [%rd41];
+	mul.f32 	%f95, %f43, %f95;
 
 $L__BB0_7:
 	setp.eq.s64 	%p5, %rd15, 0;
 	@%p5 bra 	$L__BB0_9;
 
-	cvta.to.global.u64 	%rd36, %rd15;
-	shl.b64 	%rd37, %rd1, 2;
-	add.s64 	%rd38, %rd36, %rd37;
-	ld.global.nc.f32 	%f21, [%rd38];
-	mul.f32 	%f54, %f21, %f54;
+	cvta.to.global.u64 	%rd42, %rd15;
+	shl.b64 	%rd43, %rd1, 2;
+	add.s64 	%rd44, %rd42, %rd43;
+	ld.global.nc.f32 	%f44, [%rd44];
+	mul.f32 	%f96, %f44, %f96;
 
 $L__BB0_9:
-	mul.f32 	%f22, %f52, %f53;
-	cvta.to.global.u64 	%rd39, %rd5;
-	shl.b64 	%rd40, %rd1, 2;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.nc.f32 	%f23, [%rd41];
-	mul.f32 	%f24, %f22, %f23;
-	cvta.to.global.u64 	%rd42, %rd6;
-	add.s64 	%rd43, %rd42, %rd40;
-	ld.global.nc.f32 	%f25, [%rd43];
-	cvta.to.global.u64 	%rd44, %rd7;
-	add.s64 	%rd45, %rd44, %rd40;
-	ld.global.nc.f32 	%f26, [%rd45];
-	mul.f32 	%f27, %f5, %f26;
-	fma.rn.f32 	%f28, %f4, %f25, %f27;
-	mul.f32 	%f29, %f52, %f54;
-	mul.f32 	%f30, %f29, %f28;
-	fma.rn.f32 	%f31, %f1, %f24, %f30;
-	cvta.to.global.u64 	%rd46, %rd2;
-	add.s64 	%rd47, %rd46, %rd40;
-	ld.global.f32 	%f32, [%rd47];
-	add.f32 	%f33, %f31, %f31;
-	sub.f32 	%f34, %f32, %f33;
-	st.global.f32 	[%rd47], %f34;
-	mul.f32 	%f35, %f22, %f25;
-	mul.f32 	%f36, %f6, %f26;
-	fma.rn.f32 	%f37, %f4, %f23, %f36;
-	mul.f32 	%f38, %f29, %f37;
-	fma.rn.f32 	%f39, %f2, %f35, %f38;
-	add.f32 	%f40, %f39, %f39;
-	cvta.to.global.u64 	%rd48, %rd3;
-	add.s64 	%rd49, %rd48, %rd40;
-	ld.global.f32 	%f41, [%rd49];
-	sub.f32 	%f42, %f41, %f40;
-	st.global.f32 	[%rd49], %f42;
-	mul.f32 	%f43, %f22, %f26;
-	mul.f32 	%f44, %f6, %f25;
-	fma.rn.f32 	%f45, %f5, %f23, %f44;
-	mul.f32 	%f46, %f29, %f45;
-	fma.rn.f32 	%f47, %f3, %f43, %f46;
-	add.f32 	%f48, %f47, %f47;
-	cvta.to.global.u64 	%rd50, %rd4;
-	add.s64 	%rd51, %rd50, %rd40;
-	ld.global.f32 	%f49, [%rd51];
-	sub.f32 	%f50, %f49, %f48;
-	st.global.f32 	[%rd51], %f50;
+	mul.f32 	%f15, %f94, %f95;
+	mul.f32 	%f16, %f94, %f96;
+	cvta.to.global.u64 	%rd45, %rd5;
+	shl.b64 	%rd46, %rd1, 2;
+	add.s64 	%rd47, %rd45, %rd46;
+	ld.global.nc.f32 	%f17, [%rd47];
+	cvta.to.global.u64 	%rd48, %rd6;
+	add.s64 	%rd49, %rd48, %rd46;
+	ld.global.nc.f32 	%f18, [%rd49];
+	cvta.to.global.u64 	%rd50, %rd7;
+	add.s64 	%rd51, %rd50, %rd46;
+	ld.global.nc.f32 	%f19, [%rd51];
+	setp.eq.s64 	%p6, %rd17, 0;
+	@%p6 bra 	$L__BB0_11;
 
-$L__BB0_10:
+	cvta.to.global.u64 	%rd52, %rd17;
+	add.s64 	%rd54, %rd52, %rd46;
+	ld.global.nc.f32 	%f45, [%rd54];
+	mul.f32 	%f97, %f45, %f97;
+
+$L__BB0_11:
+	setp.eq.s64 	%p7, %rd18, 0;
+	@%p7 bra 	$L__BB0_13;
+
+	cvta.to.global.u64 	%rd55, %rd18;
+	add.s64 	%rd57, %rd55, %rd46;
+	ld.global.nc.f32 	%f46, [%rd57];
+	mul.f32 	%f98, %f46, %f98;
+
+$L__BB0_13:
+	setp.eq.s64 	%p8, %rd19, 0;
+	@%p8 bra 	$L__BB0_15;
+
+	cvta.to.global.u64 	%rd58, %rd19;
+	add.s64 	%rd60, %rd58, %rd46;
+	ld.global.nc.f32 	%f47, [%rd60];
+	mul.f32 	%f99, %f47, %f99;
+
+$L__BB0_15:
+	setp.eq.s64 	%p9, %rd20, 0;
+	@%p9 bra 	$L__BB0_17;
+
+	cvta.to.global.u64 	%rd61, %rd20;
+	add.s64 	%rd63, %rd61, %rd46;
+	ld.global.nc.f32 	%f48, [%rd63];
+	mul.f32 	%f100, %f48, %f100;
+
+$L__BB0_17:
+	setp.eq.s64 	%p10, %rd21, 0;
+	@%p10 bra 	$L__BB0_19;
+
+	cvta.to.global.u64 	%rd64, %rd21;
+	add.s64 	%rd66, %rd64, %rd46;
+	ld.global.nc.f32 	%f49, [%rd66];
+	mul.f32 	%f101, %f49, %f101;
+
+$L__BB0_19:
+	setp.eq.s64 	%p11, %rd22, 0;
+	@%p11 bra 	$L__BB0_21;
+
+	cvta.to.global.u64 	%rd67, %rd22;
+	add.s64 	%rd69, %rd67, %rd46;
+	ld.global.nc.f32 	%f50, [%rd69];
+	mul.f32 	%f102, %f50, %f102;
+
+$L__BB0_21:
+	mul.f32 	%f51, %f99, %f101;
+	mul.f32 	%f52, %f98, %f102;
+	sub.f32 	%f53, %f52, %f51;
+	mul.f32 	%f54, %f97, %f102;
+	mul.f32 	%f55, %f99, %f100;
+	sub.f32 	%f56, %f55, %f54;
+	mul.f32 	%f57, %f98, %f100;
+	mul.f32 	%f58, %f97, %f101;
+	sub.f32 	%f59, %f58, %f57;
+	mul.f32 	%f60, %f18, %f98;
+	fma.rn.f32 	%f61, %f17, %f97, %f60;
+	fma.rn.f32 	%f62, %f19, %f99, %f61;
+	mul.f32 	%f63, %f18, %f101;
+	fma.rn.f32 	%f64, %f17, %f100, %f63;
+	fma.rn.f32 	%f65, %f19, %f102, %f64;
+	mul.f32 	%f66, %f18, %f56;
+	fma.rn.f32 	%f67, %f17, %f53, %f66;
+	fma.rn.f32 	%f68, %f19, %f59, %f67;
+	mul.f32 	%f69, %f15, %f62;
+	mul.f32 	%f70, %f5, %f68;
+	fma.rn.f32 	%f71, %f4, %f65, %f70;
+	mul.f32 	%f72, %f16, %f71;
+	fma.rn.f32 	%f73, %f1, %f69, %f72;
+	cvta.to.global.u64 	%rd70, %rd2;
+	add.s64 	%rd72, %rd70, %rd46;
+	ld.global.f32 	%f74, [%rd72];
+	add.f32 	%f75, %f73, %f73;
+	sub.f32 	%f76, %f74, %f75;
+	st.global.f32 	[%rd72], %f76;
+	mul.f32 	%f77, %f15, %f65;
+	mul.f32 	%f78, %f6, %f68;
+	fma.rn.f32 	%f79, %f4, %f62, %f78;
+	mul.f32 	%f80, %f16, %f79;
+	fma.rn.f32 	%f81, %f2, %f77, %f80;
+	add.f32 	%f82, %f81, %f81;
+	cvta.to.global.u64 	%rd73, %rd3;
+	add.s64 	%rd74, %rd73, %rd46;
+	ld.global.f32 	%f83, [%rd74];
+	sub.f32 	%f84, %f83, %f82;
+	st.global.f32 	[%rd74], %f84;
+	mul.f32 	%f85, %f15, %f68;
+	mul.f32 	%f86, %f3, %f85;
+	mul.f32 	%f87, %f6, %f65;
+	fma.rn.f32 	%f88, %f5, %f62, %f87;
+	fma.rn.f32 	%f89, %f16, %f88, %f86;
+	add.f32 	%f90, %f89, %f89;
+	cvta.to.global.u64 	%rd75, %rd4;
+	add.s64 	%rd76, %rd75, %rd46;
+	ld.global.f32 	%f91, [%rd76];
+	sub.f32 	%f92, %f91, %f90;
+	st.global.f32 	[%rd76], %f92;
+
+$L__BB0_22:
 	ret;
 
 }

@@ -15,7 +15,8 @@ import (
 //
 //	B_AC = (2 Aex / Ms) * ( D^2 - laplacian ) m
 //
-// which shifts the exchange magnon parabola to k = k_AC = xi*(gamma/c^2)*(q x E),
+// which makes the exchange branch omega(k) = omega_0(k + k_AC), k_AC = xi*(gamma/c^2)*(q x E)
+// (minimum at k = -k_AC, the same sign as Basso Eq. (1)),
 // adds an interfacial-DMI-like nonreciprocity with D_AC = -2*Aex*xi*(gamma/c^2)*|E|,
 // and a hard axis along E at order E^2.
 //

@@ -32,13 +32,18 @@ var (
 	DDU            = NewVectorField("ddu", "", "", GetDisplacementAcceleration)
 	fixM      bool = false
 	zeroMel        = NewScalarParam("_zeroMel", "", "utility zero parameter")
+	AnisC1MEL      = NewVectorParam("anisC1MEL", "", "MEL cubic anisotropy direction #1")
+	AnisC2MEL      = NewVectorParam("anisC2MEL", "", "MEL cubic anisotorpy directon #2")
 )
 
 func init() {
 	registerEnergy(GetMagnetoelasticEnergy, AddMagnetoelasticEnergyDensity)
 	registerEnergyElastic(GetMagnetoelasticEnergy, AddMagnetoelasticEnergyDensity)
 	DeclVar("fixM", &fixM, "only calculate elastic time evolution and keep m constant")
-
+	anisC1MEL := []float64{1, 0, 0}
+	anisC2MEL := []float64{0, 1, 0}
+	AnisC1MEL.setUniform(anisC1MEL)
+	AnisC2MEL.setUniform(anisC2MEL)
 }
 
 func AddMagnetoelasticField(dst *data.Slice) {
@@ -62,9 +67,15 @@ func AddMagnetoelasticField(dst *data.Slice) {
 	ms := Msat.MSlice()
 	defer ms.Recycle()
 
+	c1 := AnisC1MEL.MSlice()
+	defer c1.Recycle()
+
+	c2 := AnisC2MEL.MSlice()
+	defer c2.Recycle()
+
 	cuda.AddMagnetoelasticField(dst, M.Buffer(),
 		enorm, eshear,
-		b1, b2, ms)
+		b1, b2, ms, c1, c2)
 }
 
 func AddMagnetoelasticFieldRegion(dst, m, u *data.Slice, pbcX, pbcY, pbcZ int, useFullSample bool) {
@@ -90,9 +101,15 @@ func AddMagnetoelasticFieldRegion(dst, m, u *data.Slice, pbcX, pbcY, pbcZ int, u
 		ms := Msat.MSliceRegion(dst.RegionSize(), dst.StartX, dst.StartY, dst.StartZ)
 		defer ms.Recycle()
 
+		c1 := AnisC1MEL.MSliceRegion(dst.RegionSize(), dst.StartX, dst.StartY, dst.StartZ)
+		defer c1.Recycle()
+
+		c2 := AnisC2MEL.MSliceRegion(dst.RegionSize(), dst.StartX, dst.StartY, dst.StartZ)
+		defer c2.Recycle()
+
 		cuda.AddMagnetoelasticField(dst, m,
 			enorm, eshear,
-			b1, b2, ms)
+			b1, b2, ms, c1, c2)
 		/*
 			buf := cuda.Buffer(dst.NComp(), dst.Size())
 			defer cuda.Recycle(buf)
@@ -313,18 +330,24 @@ func AddMagnetoelasticEnergyDensity(dst *data.Slice) {
 	zeromel := zeroMel.MSlice()
 	defer zeromel.Recycle()
 
+	c1 := AnisC1MEL.MSlice()
+	defer c1.Recycle()
+
+	c2 := AnisC2MEL.MSlice()
+	defer c2.Recycle()
+
 	// 1st
 	cuda.Zero(buf)
 	cuda.AddMagnetoelasticField(buf, M.Buffer(),
 		enorm, eshear,
-		b1, zeromel, ms)
+		b1, zeromel, ms, c1, c2)
 	cuda.AddDotProduct(dst, -1./2., buf, Mf)
 
 	// 1nd
 	cuda.Zero(buf)
 	cuda.AddMagnetoelasticField(buf, M.Buffer(),
 		enorm, eshear,
-		zeromel, b2, ms)
+		zeromel, b2, ms, c1, c2)
 	cuda.AddDotProduct(dst, -1./1., buf, Mf)
 }
 

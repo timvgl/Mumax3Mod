@@ -14,6 +14,12 @@ addmagnetoelasticfield(float* __restrict__  Bx, float* __restrict__  By, float* 
 					  float* __restrict__ B1_, float B1_mul, 
 					  float* __restrict__ B2_, float B2_mul,
 					  float* __restrict__ Ms_, float Ms_mul,
+                      float* __restrict__ c1x_, float c1x_mul,
+                      float* __restrict__ c1y_, float c1y_mul,
+                      float* __restrict__ c1z_, float c1z_mul,
+                      float* __restrict__ c2x_, float c2x_mul,
+                      float* __restrict__ c2y_, float c2y_mul,
+                      float* __restrict__ c2z_, float c2z_mul,
                       int N) {
 
 	int I =  ( blockIdx.y*gridDim.x + blockIdx.x ) * blockDim.x + threadIdx.x;
@@ -38,7 +44,12 @@ addmagnetoelasticfield(float* __restrict__  Bx, float* __restrict__  By, float* 
 		float B1 = amul(B1_, B1_mul, I) * invMs;
 	    float B2 = amul(B2_, B2_mul, I) * invMs;
 
-	    float3 m = {mx[I], my[I], mz[I]};
+	    float3 m_ = {mx[I], my[I], mz[I]};
+		float3 c1 = {amul(c1x_, c1x_mul, I), amul(c1y_, c1y_mul, I), amul(c1z_, c1z_mul, I)};
+		float3 c2 = {amul(c2x_, c2x_mul, I), amul(c2y_, c2y_mul, I), amul(c2z_, c2z_mul, I)};
+		float3 c3 = cross(c1, c2);
+
+		float3 m = {m_.x*c1.x + m_.y*c1.y + m_.z*c1.z, m_.x*c2.x + m_.y*c2.y + m_.z*c2.z, m_.x*c3.x + m_.y*c3.y + m_.z*c3.z};
 
 	    Bx[I] += -2.0f*(B1*m.x*Exx + B2*(m.y*Exy + m.z*Exz));
 	    By[I] += -2.0f*(B1*m.y*Eyy + B2*(m.x*Eyx + m.z*Eyz));

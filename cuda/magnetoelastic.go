@@ -7,7 +7,7 @@ import (
 
 // Add magneto-elasticit coupling field to the effective field.
 // see magnetoelasticfield.cu
-func AddMagnetoelasticField(Beff, m, norm, shear *data.Slice, B1, B2, Msat MSlice) {
+func AddMagnetoelasticField(Beff, m, norm, shear *data.Slice, B1, B2, Msat, c1, c2 MSlice) {
 	util.Argument(Beff.Size() == m.Size())
 
 	N := Beff.Len()
@@ -18,6 +18,8 @@ func AddMagnetoelasticField(Beff, m, norm, shear *data.Slice, B1, B2, Msat MSlic
 		norm.DevPtr(X), norm.DevPtr(Y), norm.DevPtr(Z), shear.DevPtr(X), shear.DevPtr(Y), shear.DevPtr(Z),
 		B1.DevPtr(0), B1.Mul(0), B2.DevPtr(0), B2.Mul(0),
 		Msat.DevPtr(0), Msat.Mul(0),
+		c1.DevPtr(X), c1.Mul(X), c1.DevPtr(Y), c1.Mul(Y), c1.DevPtr(Z), c1.Mul(Z),
+		c2.DevPtr(X), c2.Mul(X), c2.DevPtr(Y), c2.Mul(Y), c2.DevPtr(Z), c2.Mul(Z),
 		N, cfg)
 }
 
