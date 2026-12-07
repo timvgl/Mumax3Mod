@@ -44,16 +44,19 @@ addmagnetoelasticfield(float* __restrict__  Bx, float* __restrict__  By, float* 
 		float B1 = amul(B1_, B1_mul, I) * invMs;
 	    float B2 = amul(B2_, B2_mul, I) * invMs;
 
-	    float3 m_ = {mx[I], my[I], mz[I]};
-		float3 c1 = {amul(c1x_, c1x_mul, I), amul(c1y_, c1y_mul, I), amul(c1z_, c1z_mul, I)};
-		float3 c2 = {amul(c2x_, c2x_mul, I), amul(c2y_, c2y_mul, I), amul(c2z_, c2z_mul, I)};
+	    float3 m  = make_float3(mx[I], my[I], mz[I]);
+		float3 c1 = normalized(make_float3(amul(c1x_, c1x_mul, I), amul(c1y_, c1y_mul, I), amul(c1z_, c1z_mul, I)));
+		float3 c2 = make_float3(amul(c2x_, c2x_mul, I), amul(c2y_, c2y_mul, I), amul(c2z_, c2z_mul, I));
+		c2 = normalized(c2 - dot(c2, c1) * c1);              // Gram-Schmidt
 		float3 c3 = cross(c1, c2);
-
-		float3 m = {m_.x*c1.x + m_.y*c1.y + m_.z*c1.z, m_.x*c2.x + m_.y*c2.y + m_.z*c2.z, m_.x*c3.x + m_.y*c3.y + m_.z*c3.z};
-
-	    Bx[I] += -2.0f*(B1*m.x*Exx + B2*(m.y*Exy + m.z*Exz));
-	    By[I] += -2.0f*(B1*m.y*Eyy + B2*(m.x*Eyx + m.z*Eyz));
-	    Bz[I] += -2.0f*(B1*m.z*Ezz + B2*(m.x*Ezx + m.y*Ezy));
+		#define EPS_DOT(v) make_float3(Exx*(v).x + Exy*(v).y + Exz*(v).z, \
+									Exy*(v).x + Eyy*(v).y + Eyz*(v).z, \
+									Exz*(v).x + Eyz*(v).y + Ezz*(v).z)
+		float3 H = B2 * EPS_DOT(m);                          // B2 eps m
+		float3 c[3] = {c1, c2, c3};
+		for (int i = 0; i < 3; i++)
+			H += (B1 - B2) * dot(c[i], EPS_DOT(c[i])) * dot(c[i], m) * c[i];
+		Bx[I] += -2.0f*H.x;  By[I] += -2.0f*H.y;  Bz[I] += -2.0f*H.z;
 	}
 }
 
