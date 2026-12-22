@@ -343,12 +343,14 @@ func AddMagnetoelasticEnergyDensity(dst *data.Slice) {
 		b1, zeromel, ms, c1, c2)
 	cuda.AddDotProduct(dst, -1./2., buf, Mf)
 
-	// 1nd
+	// 2nd
+	// The B2 (shear) energy 2 B2 sum_{i<j} eps_ij m_i m_j is quadratic in m like the B1 part, so its density is
+	// also -1/2 M.B. The former prefactor -1 counted the B2 part twice (Edens_mel = F1 + 2 F2, found with run R0).
 	cuda.Zero(buf)
 	cuda.AddMagnetoelasticField(buf, M.Buffer(),
 		enorm, eshear,
 		zeromel, b2, ms, c1, c2)
-	cuda.AddDotProduct(dst, -1./1., buf, Mf)
+	cuda.AddDotProduct(dst, -1./2., buf, Mf)
 }
 
 // Returns magneto-ell energy in joules.
